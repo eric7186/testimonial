@@ -1,0 +1,26 @@
+# DDEV-related files
+.ddev/
+.ddev_docker-compose_full.yaml
+
+# WordPress specific files
+wp-content/uploads/
+wp-content/cache/
+wp-config-ddev.php
+wp-config.php
+
+# Composer-related files
+/vendor/
+composer.lock
+
+# Other common development files
+.DS_Store
+.env
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.sql
+*.sql.gz
+*.sql.zip
+!/initial-db.sql

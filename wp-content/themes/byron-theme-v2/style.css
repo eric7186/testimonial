@@ -1,0 +1,353 @@
+/*
+Theme Name: Byron Theme v2
+Theme URI: 
+Author: Eric Thomson
+Author URI: 
+Description: phase 1
+Requires at least: 6.8
+Tested up to: 6.8
+Requires PHP: 7.4
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: byron-theme-v2
+Tags: Block Editor Patterns, Site Editor
+
+/*  Smooth Scroll */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/*  Reduced motion prefs  */
+@media screen and (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*  Navigation Block Breakpoint. Credit: https://wpdocs.io/ */
+body .wp-block-navigation__responsive-container-open:not(.always-shown) {
+  display: block !important;
+}
+
+body .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+  display: none !important;
+}
+
+/* Change the width to the breakpoit of the Nav */
+@media (min-width: 799px) {
+  body .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: none !important;
+  }
+
+  body .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: block !important;
+  }
+}
+
+/* end nav break point */
+
+/* Nicley wrapped headlines */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* I've no idea why when you add a backgroud colour to a column, WP by default adds padding to it... so weird - this get's rid of that */
+:where(.wp-block-columns.has-background) {
+  padding: initial;
+}
+
+/* Reverse columns with image on right, on mobile */
+@media (max-width: 776px) {
+  .reverse-mobile {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Search Block */
+.wp-block-search__input {
+  border: 1px solid;
+}
+
+.wp-block-search__button {
+  box-shadow: none;
+  border: 1px solid var(--wp--preset--color--custom-off-black);
+  border-radius: 0;
+  color: white;
+  padding: 0.4rem 1rem 0.5rem 1rem;
+  font-weight: 500;
+}
+
+/* Free Consultation CTA */
+
+#phone-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#phone-popup .popup-content {
+  background: var(--wp--preset--color--primary, #0073aa);
+  color: #fff;
+  padding: 2em;
+  border-radius: 8px;
+  min-width: 250px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  position: relative;
+}
+
+#phone-popup .close-popup {
+  position: absolute;
+  top: 0.5em;
+  right: 1em;
+}
+
+/* Mobile reduce largest font size */
+@media only screen and (max-width: 600px) {
+  h2 {
+    font-size: 2rem !important;
+  }
+}
+
+
+/* Comments */
+.comment-form-cookies-consent {
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* Button hover state  - core button block still does not have this
+ and I can't figure out how to do it in theme.json! */
+.wp-block-button__link,
+a {
+  transition: 0.3s;
+}
+
+/* Hover state for Fill and Outline Buttons */
+.wp-block-button .wp-block-button__link:hover {
+  background: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast-base);
+  border-color: var(--wp--preset--color--contrast-base);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+  background: var(--wp--preset--color--contrast-base);
+  color: var(--wp--preset--color--base);
+  border-color: var(--wp--preset--color--contrast-base);
+}
+
+/*
+a:hover:not(.wp-block-site-title a, .wp-block-button__link.wp-element-button) {
+  text-decoration: underline !important;
+}
+*/
+
+
+.box-wrap {
+  padding: 30px;
+  color: #FFF;
+}
+
+/* icon color */
+em {
+  color: var(--wp--preset--color--primary);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+/* Subtle button shading */
+.wp-block-button__link {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+/* Quote block enhancements */
+.wp-block-quote:not(.is-style-plain) {
+  border-left: 4px solid var(--wp--preset--color--primary);
+  padding-left: 1.5em;
+}
+
+/* Details block styling */
+.wp-block-details {
+  background: var(--wp--preset--color--primary-light);
+  padding: 1.5em;
+  border-radius: 4px;
+}
+
+/* Social Icon styling  */
+/* Set the default icon color and background */
+.wp-block-social-links .wp-block-social-link svg {
+  fill: var(--wp--preset--color--primary) !important;
+  transition: fill 0.3s, background 0.3s;
+}
+
+/* Set the default background to transparent */
+.wp-block-social-links .wp-block-social-link {
+  background: transparent;
+  border-radius: 50%;
+  /* Makes the background a circle */
+  transition: background 0.3s;
+  padding: 0.3em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* On hover: change icon color and add a semi-transparent background */
+.wp-block-social-links .wp-block-social-link:hover svg {
+  fill: #fff !important;
+  /* White icon on hover */
+}
+
+.wp-block-social-links .wp-block-social-link:hover {
+  background: rgba(0, 0, 0, 0.15);
+  /* Semi-transparent black background */
+}
+
+/* -works with editor-table-header-rotate.js */
+.wp-block-table thead tr {
+  background-color: var(--wp--preset--color--primary);
+  color: #fff;
+  /* or #000, depending on your color contrast needs */
+}
+
+/* Table  Styling 
+.wp-block-table.is-style-primary-header th {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  background-color: aqua;
+} */
+
+/* Table scolls on mobile */
+@media (max-width: 768px) {
+  .wp-block-table table {
+    width: 100%;
+    min-width: 1100px;
+  }
+}
+
+.vertical-header {
+  white-space: nowrap;
+  display: inline-block;
+  text-orientation: upright;
+}
+
+/* Adjust as needed for your table 
+.wp-block-table.is-style-primary-header th {
+  height: 300px;
+  vertical-align: bottom;
+  overflow: visible;
+  position: relative;
+}
+*/
+/* First column width */
+.wp-block-table td:first-child,
+.wp-block-table th:first-child {
+  width: 300px;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+/*
+.wp-block-table.is-style-primary-header td:first-child,
+.wp-block-table.is-style-primary-header th:first-child {
+  left: 0;
+  background: #fff;
+  z-index: 2;
+}
+*/
+/* Vertically center all table headers 
+.wp-block-table.is-style-primary-header th {
+  vertical-align: middle;
+  text-align: center;
+}
+*/
+
+/* Vertically center the first column of each row 
+.wp-block-table.is-style-primary-header td:first-child,
+.wp-block-table.is-style-primary-header th:first-child {
+  vertical-align: middle;
+  text-align: center;
+*/
+
+
+
+/* Custom Table Style Variation: Primary Header */
+/*
+.wp-block-table.is-style-primary-header thead tr {
+  background-color: var(--wp--preset--color--primary);
+  color: #fff;
+}
+*/
+/* Verse Block Style Variation: Primary Highlight */
+.wp-block-verse.is-style-primary-highlight {
+  border-left: 4px solid var(--wp--preset--color--primary);
+  background: rgba(0, 0, 0, 0.03);
+  /* subtle background, optional */
+  padding: 1em 1em 1em 1.5em;
+  margin: 1.5em 0;
+}
+
+.wp-block-verse.is-style-primary-highlight {
+  /* Optional: change text color for extra emphasis */
+  color: var(--wp--preset--color--contrast-base);
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* Style for List block variation  */
+ul.is-style-branded-list,
+ol.is-style-branded-list {
+  /* Example: Use primary color for bullets or numbers */
+  background: rgba(0, 0, 0, 0.03);
+  padding: 1em 1.5em;
+  border-radius: 0.5em;
+  /* Optional: rounded corners */
+  list-style: none;
+  /* Remove default bullets */
+}
+
+ul.is-style-branded-list li {
+  position: relative;
+  padding-left: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+ul.is-style-branded-list li::before {
+  content: '□';
+  position: absolute;
+  left: 0;
+  color: var(--wp--preset--color--primary);
+  font-size: 1em;
+  line-height: 1;
+  top: 0.1em;
+}
+
+/* Only change the color of bolded words */
+ul.is-style-branded-list strong {
+  color: var(--wp--preset--color--primary);
+}
+
+::marker {
+  color: var(--wp--preset--color--primary);
+}
+
+/* Only used by me when I have seoquake turned on */
+a.seoquake-nofollow {
+  text-decoration: none !important;
+}
